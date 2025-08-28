@@ -1,0 +1,33 @@
+from math import ceil
+import pandas as pd
+
+# Define plant categories with estimated water needs and hand watering time (per plant per watering)
+plant_data = [
+    # Trees (10-15 gal per tree, 2-3 times/week)
+    {"Category": "Trees", "Plants": 21, "Water per Plant (gal)": 12, "Waterings/Week": 3, "Time per Plant (min)": 8},
+    
+    # Shrubs (3-5 gal per shrub, 2-3 times/week)
+    {"Category": "Shrubs", "Plants": 68, "Water per Plant (gal)": 4, "Waterings/Week": 3, "Time per Plant (min)": 4},
+    
+    # Grasses (1-2 gal per plant, 2-3 times/week)
+    {"Category": "Ornamental Grasses", "Plants": 74, "Water per Plant (gal)": 1.5, "Waterings/Week": 3, "Time per Plant (min)": 2},
+    
+    # Perennials (0.5-1 gal per plant, 3 times/week)
+    {"Category": "Perennials & Flowers", "Plants": 123, "Water per Plant (gal)": 1, "Waterings/Week": 3, "Time per Plant (min)": 1.5},
+]
+
+# Convert to DataFrame
+df = pd.DataFrame(plant_data)
+
+# Calculate totals
+df["Total Weekly Water (gal)"] = df["Plants"] * df["Water per Plant (gal)"] * df["Waterings/Week"]
+df["Total Weekly Time (min)"] = df["Plants"] * df["Time per Plant (min)"] * df["Waterings/Week"]
+df["Total Weekly Time (hrs)"] = df["Total Weekly Time (min)"] / 60
+
+# Format for display
+df_final = df[["Category", "Plants", "Water per Plant (gal)", "Waterings/Week",
+               "Total Weekly Water (gal)", "Total Weekly Time (hrs)"]]
+
+# Round for cleaner output
+df_final = df_final.round({"Water per Plant (gal)": 1, "Total Weekly Water (gal)": 1, "Total Weekly Time (hrs)": 1})
+print(df_final.to_string(index=False))
